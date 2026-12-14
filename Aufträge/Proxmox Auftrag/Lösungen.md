@@ -26,9 +26,16 @@
 
 ### Installation von Portainer & Secret Key
 
-Um Paperless sicher zu betreiben, wird ein sogenannter **Secret Key** benötigt. 
+Um Paperless sicher zu betreiben, wird ein sogenannter **Secret Key** benötigt.
 
-#### Secret Key generieren
-Führe folgenden Befehl in deinem Terminal aus, um einen neuen Key zu erstellen:
-```bash
-python3 -c "import secrets; print(secrets.token_urlsafe(64))"
+1. Öffne die **PowerShell** (z. B. über die Windows-Suche).
+2. Kopiere den folgenden Befehl, füge ihn in die PowerShell ein und drücke **Enter**:
+
+```powershell
+$r=[Security.Cryptography.RandomNumberGenerator]::Create();$b=[byte[]]::new(1);$c='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';$s='';while($s.Length -lt 32){$r.GetBytes($b);if($b[0] -lt 248){$s+=$c[$b[0]%62]}};$s
+```
+
+3. Die PowerShell gibt einen zufälligen String mit 32 Zeichen (Buchstaben und Zahlen) aus.
+4. Kopiere diesen String und ersetze damit den Platzhalter `YOUR_SECRET_KEY`.
+
+> **Hinweis:** Gib den Secret Key nicht weiter und committe ihn nicht in ein Git-Repository.
